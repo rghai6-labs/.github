@@ -31,7 +31,7 @@ jobs:
         env:
           RUN_TESTS: ${{ inputs.run_tests }}
         run: |
-          npm ci
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
           if [ "$RUN_TESTS" = "true" ]; then npm test; fi
           npm run build
       - name: Upload Static Build Artifact
